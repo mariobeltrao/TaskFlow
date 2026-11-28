@@ -44,35 +44,9 @@ def pagina(n, bg, conteudo, extra_css="", swipe=True, chrome=True):
     (OUT / f"slide-{n:02d}.html").write_text(html, encoding="utf-8")
 
 
-# ---------- 1 — CAPA (estilo diferente: título gigante + faixa amarela em pílula) ----------
-ilustra = (OUT / "assets" / "ferias.svg").read_text(encoding="utf-8")
-pagina(1, "bg-azul", f"""
-  <div class="c-topo">{logo()}<span class="contador">1/{TOTAL}</span></div>
-  <p class="c-kicker">Semestre 2026.2 encerrado ✓</p>
-  <h1 class="c-titulo">Boas<br><span class="destaque">férias</span><span class="cursor">_</span></h1>
-  <div class="faixa">
-    <p class="f-pre">Mas fica ligado no</p>
-    <p class="f-tit">Calendário<br>2027.1</p>
-    <div class="arraste f-arr">arraste {SETA}</div>
-  </div>
-  <div class="ilustra">{ilustra}</div>
-""", chrome=False, extra_css="""
-  .slide{padding:0;}
-  .conteudo{justify-content:flex-start;padding:80px;}
-  .c-topo{display:flex;justify-content:space-between;align-items:center;}
-  .c-topo .logo-card img{height:96px;}
-  .c-topo .contador{color:var(--amarelo);}
-  .c-kicker{margin-top:110px;font:700 30px/1 var(--f-corpo);letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);}
-  .c-titulo{font-size:250px;line-height:.86;letter-spacing:-.04em;margin-top:26px;}
-  .faixa{position:absolute;left:-40px;bottom:-60px;width:780px;height:520px;background:var(--amarelo);color:var(--azul);
-    border-radius:0 260px 0 0;padding:70px 0 0 120px;}
-  .f-pre{font:700 36px/1 var(--f-corpo);}
-  .f-tit{font:800 92px/.95 var(--f-titulo);font-variation-settings:"opsz" 96;letter-spacing:-.02em;margin-top:18px;}
-  .bg-azul .f-arr{color:var(--azul);margin-top:44px;font-size:26px;}
-  .ilustra{position:absolute;right:10px;bottom:50px;width:470px;height:470px;}
-  .ilustra svg{width:100%;height:100%;}
-  .ponte.dir{display:none;}
-""")
+# ---------- 1 — CAPA (conceito cartão-postal; HTML/CSS em capa.py) ----------
+from capa import CAPA_HTML, CAPA_CSS
+pagina(1, "bg-azul", CAPA_HTML, chrome=False, extra_css=CAPA_CSS)
 
 # ---------- 2 — MENSAGEM ----------
 pagina(2, "bg-azul", """
